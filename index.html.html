@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Hima ❤️</title>
+
+<style>
+body{
+  margin:0;
+  overflow:hidden;
+  font-family:Segoe UI, sans-serif;
+  background:radial-gradient(circle at center,#ff4e8a,#6a0572);
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  text-align:center;
+}
+
+/* INTRO */
+#intro{
+  position:fixed;
+  inset:0;
+  background:black;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:30px;
+  padding:40px;
+  z-index:10;
+  font-size:2.1rem;
+}
+
+#introWords{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  justify-content:center;
+}
+
+.introWord{
+  opacity:0;
+  transform:translateY(40px) scale(.8);
+  animation:introRise .6s forwards;
+  text-shadow:0 0 15px pink, 0 0 30px red;
+}
+
+@keyframes introRise{
+  to{
+    opacity:1;
+    transform:translateY(0) scale(1);
+  }
+}
+
+#tap{
+  font-size:1.1rem;
+  opacity:0;
+  animation:blink 1.2s infinite;
+}
+
+@keyframes blink{
+  50%{opacity:1;}
+}
+
+/* MAIN */
+#main{ display:none; z-index:2; padding:20px; }
+
+h1{
+  font-size:3.4rem;
+  text-shadow:0 0 20px white,0 0 40px pink;
+}
+
+.word{
+  margin-top:20px;
+  min-height:70px;
+  font-size:1.8rem;
+}
+.word span{
+  opacity:0;
+  display:inline-block;
+  transform:translateY(15px);
+  margin-right:10px;
+  animation:rise .35s forwards;
+}
+@keyframes rise{
+  to{ opacity:1; transform:translateY(0); }
+}
+
+.teja{
+  font-size:2.2rem;
+  text-shadow:0 0 10px white,0 0 25px red;
+  animation:tejaPulse 1s infinite;
+}
+@keyframes tejaPulse{
+  0%{ transform:scale(1); }
+  50%{ transform:scale(1.15); }
+  100%{ transform:scale(1); }
+}
+
+/* emojis */
+.emoji{
+  position:absolute;
+  font-size:34px;
+  animation:floatUp linear infinite;
+}
+@keyframes floatUp{
+  to{ transform:translateY(-110vh); opacity:0; }
+}
+
+/* pulse */
+.pulse{ animation:pulse 1.5s infinite; }
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.08);}
+  100%{transform:scale(1);}
+}
+
+/* buttons */
+.buttons{
+  margin-top:25px;
+  position:relative;
+  height:170px;
+  width:280px;
+  margin-left:auto;
+  margin-right:auto;
+}
+
+button{
+  padding:10px 20px;
+  font-size:16px;
+  border:none;
+  border-radius:20px;
+  cursor:pointer;
+}
+
+#yes{
+  background:white;
+  color:#e91e63;
+  position:absolute;
+  left:0;
+  top:70px;
+}
+
+#no{
+  background:#222;
+  color:white;
+  position:fixed;
+  left:60%;
+  top:60%;
+  transition:left .05s linear, top .05s linear;
+  z-index:5;
+}
+
+.merge{
+  transition:left 1.2s cubic-bezier(.22,1,.36,1),
+             top 1.2s cubic-bezier(.22,1,.36,1),
+             transform .6s ease;
+  transform:scale(1.15);
+}
+
+/* kiss */
+#kiss{
+  position:fixed;
+  inset:0;
+  background:black;
+  display:none;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  font-size:2rem;
+  overflow:hidden;
+}
+
+.bigbg{
+  position:absolute;
+  font-size:44px;
+  animation:floatUp linear infinite;
+  opacity:.95;
+}
+
+.bigkiss{
+  font-size:3rem;
+  z-index:2;
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- INTRO -->
+<div id="intro">
+  <div id="introWords"></div>
+  <div id="tap">Tap anywhere ❤️</div>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+  <h1 class="pulse">Hima ❤️</h1>
+  <div id="line" class="word"></div>
+
+  <div class="buttons">
+    <div style="position:absolute;top:0;width:100%;font-size:18px;">Will you be my Valentine? 💘</div>
+    <button id="yes">Yes ❤️</button>
+  </div>
+</div>
+
+<button id="no">No 🙈</button>
+
+<div id="kiss">
+  <div class="bigkiss">😘 Hima ❤️ Teja 💋</div>
+</div>
+
+<script>
+/* INTRO */
+const introSentence = "This is surprise for you Hima which is made by me ❤️";
+const wordsContainer = document.getElementById("introWords");
+
+introSentence.split(" ").forEach((word, i)=>{
+  const span = document.createElement("div");
+  span.textContent = word;
+  span.className = "introWord";
+  span.style.animationDelay = (i * 0.25) + "s";
+  wordsContainer.appendChild(span);
+});
+
+// show tap AFTER last word
+setTimeout(()=>{
+  document.getElementById("tap").style.opacity = 1;
+}, introSentence.split(" ").length * 250 + 300);
+
+// wait for click
+document.getElementById("intro").addEventListener("click", ()=>{
+  document.getElementById("intro").style.display = "none";
+  document.getElementById("main").style.display = "block";
+});
+
+/* word lines */
+const lines = [
+  "From the moment you came into my life",
+  "Everything became more beautiful",
+  "Your smile is my happiness",
+  "Forever",
+  "Yours Teja ❤️"
+];
+
+let i = 0;
+function showLine(){
+  const container = document.getElementById("line");
+  container.innerHTML = "";
+  const words = lines[i].split(" ");
+
+  words.forEach((w, index)=>{
+    const span = document.createElement("span");
+    span.textContent = w;
+
+    if(lines[i] === "Yours Teja ❤️" && (w.startsWith("Teja") || w === "❤️")){
+      span.classList.add("teja");
+    }
+
+    span.style.animationDelay = (index * 0.2) + "s";
+    container.appendChild(span);
+  });
+
+  i = (i + 1) % lines.length;
+}
+showLine();
+setInterval(showLine, 2800);
+
+/* emojis */
+const mainEmojis = ["💌","💗","💓","💖","💝","❣️","❤️‍🔥"];
+function createEmoji(){
+  const e=document.createElement("div");
+  e.className="emoji";
+  e.innerHTML=mainEmojis[Math.floor(Math.random()*mainEmojis.length)];
+  e.style.left=Math.random()*100+"vw";
+  e.style.bottom="-10px";
+  e.style.animationDuration=(Math.random()*3+3)+"s";
+  document.body.appendChild(e);
+  setTimeout(()=>e.remove(),6000);
+}
+setInterval(createEmoji,200);
+
+/* kiss */
+function startKiss(){
+  document.getElementById("main").style.display="none";
+  noBtn.style.display="none";
+
+  const kiss = document.getElementById("kiss");
+  kiss.style.display="flex";
+
+  const hearts = ["💘","💞","❣️","❤️‍🔥","💕","💖","💝","🩷","🤍","🩶","🖤","🤎","🧡","💜","💛","💙","💚","🩵","❤️"];
+
+  setInterval(()=>{
+    const b=document.createElement("div");
+    b.className="bigbg";
+    b.innerHTML=hearts[Math.floor(Math.random()*hearts.length)];
+    b.style.left=Math.random()*100+"vw";
+    b.style.bottom="-10px";
+    b.style.animationDuration=(Math.random()*3+3)+"s";
+    kiss.appendChild(b);
+    setTimeout(()=>b.remove(),6000);
+  },120);
+}
+
+document.getElementById("yes").addEventListener("click", startKiss);
+
+/* NO avoid */
+const noBtn = document.getElementById("no");
+
+document.addEventListener("mousemove", (e) => {
+  if(noBtn.classList.contains("merge")) return;
+
+  const rect = noBtn.getBoundingClientRect();
+  const btnX = rect.left + rect.width/2;
+  const btnY = rect.top + rect.height/2;
+
+  const dx = btnX - e.clientX;
+  const dy = btnY - e.clientY;
+  const dist = Math.sqrt(dx*dx + dy*dy);
+
+  if(dist < 160){
+    const push = 60;
+
+    let newLeft = rect.left + (dx/dist) * push;
+    let newTop  = rect.top + (dy/dist) * push;
+
+    newLeft = Math.max(0, Math.min(window.innerWidth - rect.width, newLeft));
+    newTop  = Math.max(0, Math.min(window.innerHeight - rect.height, newTop));
+
+    noBtn.style.left = newLeft + "px";
+    noBtn.style.top = newTop + "px";
+  }
+});
+
+function convertAndMerge(){
+  const yesBtn = document.getElementById("yes");
+  const rect = yesBtn.getBoundingClientRect();
+
+  noBtn.innerText = "Yes ❤️";
+  noBtn.style.background = "white";
+  noBtn.style.color = "#e91e63";
+
+  noBtn.classList.add("merge");
+
+  noBtn.style.left = rect.left + "px";
+  noBtn.style.top = rect.top + "px";
+
+  noBtn.onclick = startKiss;
+}
+
+noBtn.addEventListener("touchstart", convertAndMerge);
+noBtn.addEventListener("click", ()=>{
+  if(!noBtn.classList.contains("merge")){
+    convertAndMerge();
+  }
+});
+</script>
+
+</body>
+</html>
